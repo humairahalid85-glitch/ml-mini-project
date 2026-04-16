@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medicine Reminder</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 35px;
+            width: 420px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f1f1f1;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .emoji {
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>💊 Medicine Reminder Prediction</h2>
+
+    <form action="/predict" method="post">
+
+        <div class="input-group">
+            <label>Age</label>
+            <input type="number" name="age" required>
+        </div>
+
+        <div class="input-group">
+            <label>Disease</label>
+            <select name="disease">
+                <option value="0">Fever</option>
+                <option value="1">BP</option>
+                <option value="2">Diabetes</option>
+                <option value="3">Cold</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Medicine</label>
+            <select name="medicine">
+                <option value="0">Paracetamol</option>
+                <option value="1">Amlodipine</option>
+                <option value="2">Metformin</option>
+                <option value="3">Cetirizine</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Dosage</label>
+            <input type="number" name="dosage" required>
+        </div>
+
+        <div class="input-group">
+            <label>Frequency per day</label>
+            <input type="number" name="frequency" required>
+        </div>
+
+        <div class="input-group">
+            <label>Last Taken</label>
+            <select name="last_taken">
+                <option value="0">Morning</option>
+                <option value="1">Afternoon</option>
+                <option value="2">Night</option>
+            </select>
+        </div>
+
+        <button class="btn">Predict</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <span class="emoji">⏰</span> Next Reminder: <b>{{ result }}</b>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
